@@ -1,0 +1,27 @@
+.env
+__pycache__/
+*.pyc
+instance/
+*.db
+node_modules/
+frontend/dist/
+backend/uploads/*
+!backend/uploads/.gitkeep
+.pytest_cache/
+# Python virtual environments
+.venv/
+venv/
+
+# IDE files
+.vscode/
+
+# Testing and coverage
+.coverage
+htmlcov/
+
+# Logs
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db

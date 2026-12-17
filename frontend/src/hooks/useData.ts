@@ -1,0 +1,10 @@
+import { useQuery } from "@tanstack/react-query";
+import { get } from "../services/api";
+import type { Alert, Cell, Source, Strike, Summary, Nowcast } from "../types";
+const R = 60_000;
+export const useSummary = () => useQuery({ queryKey: ["summary"], queryFn: () => get<Summary>("/dashboard/summary"), refetchInterval: R });
+export const useCells = () => useQuery({ queryKey: ["cells"], queryFn: () => get<{ cells: Cell[] }>("/radar/latest").then(d => d.cells), refetchInterval: R });
+export const useLightning = () => useQuery({ queryKey: ["lightning"], queryFn: () => get<{ events: Strike[]; series: { time: string; strikes: number }[] }>("/lightning/events"), refetchInterval: R });
+export const useAlerts = (status?: string) => useQuery({ queryKey: ["alerts", status], queryFn: () => get<{ items: Alert[]; total: number }>("/alerts", { status, size: 100 }) });
+export const useSources = () => useQuery({ queryKey: ["sources"], queryFn: () => get<Source[]>("/system/data-sources") });
+export const useRiskMap = (h: string) => useQuery({ queryKey: ["risk", h], queryFn: () => get<{ zones: (Nowcast & { lat: number; lon: number })[] }>("/risk/map", { horizon: h }).then(d => d.zones) });

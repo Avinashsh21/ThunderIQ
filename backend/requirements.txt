@@ -1,0 +1,8 @@
+flask>=3.0
+flask-cors
+flask-jwt-extended
+flask-sqlalchemy
+pymysql
+cryptography
+python-dotenv
+pytest
